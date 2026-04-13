@@ -18,7 +18,6 @@ class EditUserController extends Controller
     public function editPost(UpdateUserRequest $request, $id)
     {
         $editUserId = UserManagement::findOrFail($id);
-
        $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -28,7 +27,6 @@ class EditUserController extends Controller
             $file->move(public_path('images'), $filename);
             $editUserId->image = 'images/' . $filename;
         }
-
         $editUserId->update($data);
         return redirect()->route('users.index')->with('success', 'User updated successfully.');
     }
